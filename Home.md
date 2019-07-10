@@ -16,10 +16,10 @@
 1) 회원가입<br/>
 ![1) 회원가입](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/Sequence/join_form.png)
 <br/>
-2) 사용자인증<br/>
+2) 사용자인증<br/>  
 ![2) 사용자인증](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/Sequence/auth_user.png)
 <br/>
-3) 관리자-카테고리 관리<br/>
+3) 관리자-카테고리 관리<br/>  
 ![3) 관리자-카테고리 관리](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/Sequence/Admin_Category_management.png)
 <br/>
 

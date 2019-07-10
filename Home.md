@@ -8,8 +8,15 @@
 ### Usecase Sequence Diagram 
 
 
+### Usecase Diagram
 ![3차 ERD 사진(1)](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/ERD/3차/ERD_20190705(1).PNG)
 ![3차 ERD 사진(2)](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/ERD/3차/ERD_20190705(2).PNG)
+### Usecase 식별자 목록
+### Usecase 시나리오
+### Usecase Sequence Diagram 
+![1) 회원가입](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/use_case/sequence_diagram/join_form.png)
+![2) 사용자인증](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/use_case/sequence_diagram/auth_user.png)
+![3) 관리자-카테고리 관리](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/use_case/sequence_diagram/Admin_Category_management.png)
 
 
 ## 변경 관리(각 폴더별 README.md)

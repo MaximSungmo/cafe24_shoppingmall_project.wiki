@@ -2,7 +2,7 @@
 프로젝트 수행일 : **2019-07-01 ~ 2019-08-21** <br/>
 담당자 : 김성모 <br/>
 ## 목차
-[개발일정관리표](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/%EA%B0%9C%EB%B0%9C%20%EC%9D%BC%EC%A0%95%20%EA%B4%80%EB%A6%AC%ED%91%9C.md)
+[개발일정관리표](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/%EA%B0%9C%EB%B0%9C%20%EC%9D%BC%EC%A0%95%20%EA%B4%80%EB%A6%AC%ED%91%9C.md)<br/>
 [Usecase Diagram](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#usecase-diagram)<br/>
 [Usecase 식별자 목록](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#usecase-%EC%8B%9D%EB%B3%84%EC%9E%90-%EB%AA%A9%EB%A1%9D)<br/>
 [Usecase 시나리오](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#usecase-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)<br/>

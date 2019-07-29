@@ -8,7 +8,7 @@
 [Usecase 시나리오](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#usecase-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)<br/>
 [Usecase Sequence Diagram](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#usecase-sequence-diagram)<br/>
 [ERD](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#ERD)<br/>
-
+[API LIST]
 
 ### Usecase Diagram
 ![Usecase Diagram](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/2%EC%B0%A8/cafe24_shoppingmall_usecase_diagram_20190705.PNG)
@@ -109,6 +109,28 @@
 ||||||||
 ||||||||
 
+### API LIST
+
+### Customer-Controller API LIST
+
+![Customer-Controller API LIST](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/API_Swagger/customer-controller.PNG)
+<br/>
+
+### Terms_of_use-Controller API LIST
+![Terms_of_use-Controller API LIST](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/API_Swagger/terms_of_use-controller.PNG)
+<br/>
+
+### Category-Controller API LIST
+![Category-Controller API LIST](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/API_Swagger/category-controller.PNG)
+<br/>
+
+### Product-Controller API LIST
+![Product-Controller API LIST](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/API_Swagger/product-controller.PNG)
+<br/>
+
+### Cart-Controller API LIST
+![Cart-Controller API LIST](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/API_Swagger/cart-controller.PNG)
+<br/>
 
 
 ## 변경 관리(각 폴더별 README.md)

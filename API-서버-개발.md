@@ -1,10 +1,12 @@
-작성일자 : 2019-08-01
+작성일자 : 2019-08-05
 
 작성자 : 김성모 
 
 # 목차 
 
 [TOC]
+
+![목차](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/%EB%AA%A9%EC%B0%A8.PNG)
 
 
 
@@ -32,12 +34,12 @@
 
 초기 2주 간의 프로젝트 계획을 진행하였다. 계획 당시에 Usecase diagram 을 우선적으로 작성한 뒤 각각의 Usecase별(이하 UC)로 시나리오를 작성하는 방향으로 생각하였다. 그리하여 다음과 같은 방식으로 각 UC에 대한 시나리오를 작성하였다.   
 
-### Usecase Diagram
+##### Usecase Diagram
 
 ![Usecase Diagram](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/2%EC%B0%A8/cafe24_shoppingmall_usecase_diagram_20190705.PNG)
 <br/>  
 
-### Usecase 식별자 목록
+##### Usecase 식별자 목록
 
 | 식별자 |    행위자    |     설명      |
 | :----: | :----------: | :-----------: |
@@ -449,6 +451,7 @@ for(int i=0; product_no<products.size(); i++){
   "status": "string",
   "use_fl": "string"
 }
+
 ```
 
 따라서 한 번의 쿼리로 모든 상품의 대한 상세정보, 이미지 포함된 정보가 반환이 되므로 상품에 대한 반복쿼리에 대한 고민을 해결할 수 있게 되었다.
@@ -477,6 +480,7 @@ for(int i=0; product_no<products.size(); i++){
         ]]>  
     </foreach>
 </update>
+
 ```
 
 동일한 객체가 변경이 동일값으로 업데이트를 요청하는 경우 또는 여러 객체를 어쩔 수 없이 한번에 업데이트 요청하는데 정보 변경이 안된 데이터는 굳이 query가 진행되지 않아야만 불필요한 작업을 하지 않을 수 있다. 이에 따라서 SQL문을 다음과 같이 변경하였다.
@@ -499,6 +503,7 @@ for(int i=0; product_no<products.size(); i++){
         ]]>  
     </foreach>
 </update>
+
 ```
 
 변경되는 데이터가 없다면 query는 진행되지 않도록 하였다. 확대하여 생각해보면 약 100만건의 데이터를 업데이트하는 경우가 발생하였을 때 실제 변경이 된 약 1만건의 데이터만 업데이트가 진행되어야 하는 경우, 모든 데이터를 업데이트하는 것보다 실제 변경이 된 1만건만 진행될 수 있도록 하는 것이 성능에 도움이 된다. 
@@ -543,6 +548,7 @@ DB optimizer에 관한 교육을 3일간 들으면서 알게된 내용으로는 
        limit #{get_count} offset #{last_product_no}
   	]]>	
 </select>
+
 ```
 
 
@@ -560,6 +566,7 @@ DB optimizer에 관한 교육을 3일간 들으면서 알게된 내용으로는 
     limit #{get_count} offset #{last_product_no}
 	]]>	
 </select>
+
 ```
 
 이와 같이 Static Query문을 작성하여 자주 사용하게 될 검색 DB의 성능을 개선시키고자 하였다.
@@ -605,8 +612,14 @@ DB optimizer에 관한 교육을 3일간 들으면서 알게된 내용으로는 
 
 
 
-## 결론 
+## 3. 결론 
 
 현재까지 부족한 것은 OAuth를 적용한 API 서버의 인증 역할, SQL Injection, XSS 공격에 대한 방어, 다량의 사용자 접속 시 부하 발생하는 원인 및 해결, Test case 작성 등이 있다.  현재 파악한 내용으로 SQL injection과 XSS 방어는 적용할 수 있겠으나 OAuth 적용, 사용자 접속 자동화를 통한 testing 환경 구축, Test case 작성에 대해서는 추가적인 학습이 필요할 것으로 보인다. 
 
 API 서버를 만들면서 개발 일정과 성능 및 보안에 대하여 고려해야할 부분이 매우 많다는 것을 알게 되었다. 단순하게 하나의 기능만 만들어가며 시간이 어느정도 걸리게 될 지, 예상되는 이슈는 무엇이고 어떻게 해결해야 좋을 지, 무슨 방식을 적용하는 것이 합리적일 지에 대해서 스스로 고민할 수 있는 시간이였다. 아직은 정말 많이 부족하지만 전체적인 개발 일정을 스스로 산정하는 방식에 대해서, 일정을 관리하고 일정 내 작업 완료가 불가능하다면 이유는 무엇인 지에 대해서는 설명할 수 있는 힘을 기른 것 같아 실제 업무에서 팀원들에게 좀 더 명확한 내용에 대해 의견 제시를 할 수 있을 것이라는 생각을 하게 되었다. 또한 단순하게 개인적인 프로젝트 진행에서는 고려하지 않을 수 있는 보안 및 외부 공격에 대한 이슈, 성능에 대한 이슈는 깊게 생각해 본 적이 없었는데, 카페 24에서는 대용량의 트래픽이 발생하므로 자연스럽게 고민할 수 있었으며 간단하게나마 성능을 개선하는 방식들을 실제로 적용하고자 노력해보았다. 또한 설계부터 구현까지 진행되며 고민하는 과정에서 발생하는 문제들을 해결하기 위한 논리적인 사고 방식들은 흥미롭게 느껴져 앞으로 하게 될 개발자의 업무들이 기대되어 설레인다. 
+
+
+
+
+
+##### [별첨1. API LIST](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/API_Swagger/README.md)

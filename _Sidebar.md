@@ -1,6 +1,2 @@
-## 목차
-[Usecase Diagram](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#usecase-diagram)<br/>
-[Usecase 식별자 목록](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#usecase-%EC%8B%9D%EB%B3%84%EC%9E%90-%EB%AA%A9%EB%A1%9D)<br/>
-[Usecase 시나리오](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#usecase-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)<br/>
-[Usecase Sequence Diagram](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#usecase-sequence-diagram)<br/>
-[ERD](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki#ERD)<br/>
+## [API 서버 개발(2019-07-01 ~ 2019-08-04)](https://github.com/MaximSungmo/cafe24_shoppingmall_project/wiki/API-%EC%84%9C%EB%B2%84-%EA%B0%9C%EB%B0%9C) <br/>
+## CLIENT 서버 개발(예정) <br/>

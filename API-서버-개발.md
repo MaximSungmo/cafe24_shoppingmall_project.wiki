@@ -30,11 +30,43 @@
 
 #### 2-1-1. Usecase Diagram과 시나리오, 그리고 Sequence Diagram
 
-초기 2주 간의 프로젝트 계획을 진행하였다. 계획 당시에 Usecase diagram 을 우선적으로 작성한 뒤 각각의 Usecase별(이하 UC)로 시나리오를 작성하는 방향으로 생각하였다. 그리하여 다음과 같은 방식으로 각 UC에 대한 시나리오를 작성하였다. 
+초기 2주 간의 프로젝트 계획을 진행하였다. 계획 당시에 Usecase diagram 을 우선적으로 작성한 뒤 각각의 Usecase별(이하 UC)로 시나리오를 작성하는 방향으로 생각하였다. 그리하여 다음과 같은 방식으로 각 UC에 대한 시나리오를 작성하였다.   
 
-![UC-A01, UC-A02](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/3%EC%B0%A8/admin_%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4_20190705_1(%EB%B3%B5%EC%82%AC%EB%B3%B8).png)
+### Usecase Diagram
 
-##### [전체 UC에 대한 시나리오 확인하러 가기](#)
+![Usecase Diagram](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/2%EC%B0%A8/cafe24_shoppingmall_usecase_diagram_20190705.PNG)
+<br/>  
+
+![UC-A01, UC-A02](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/3%EC%B0%A8/admin_%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4_20190705_1(%EB%B3%B5%EC%82%AC%EB%B3%B8).png)  
+
+
+
+### Usecase 식별자 목록
+
+| 식별자 |    행위자    |     설명      |
+| :----: | :----------: | :-----------: |
+| UC-A01 | 관리자, 회원 |  사용자 인증  |
+| UC-A02 |    관리자    | 카테고리 등록 |
+| UC-A03 |    관리자    | 카테고리 수정 |
+| UC-A04 |    관리자    | 카테고리 삭제 |
+| UC-A05 |    관리자    |   상품 등록   |
+| UC-A06 |    관리자    |   상품 수정   |
+| UC-A07 |    관리자    |   상품 삭제   |
+| UC-A08 |    관리자    |   회원 조회   |
+| UC-A09 |    관리자    |   회원 삭제   |
+
+| 식별자 | 행위자 |        설명        |
+| :----: | :----: | :----------------: |
+| UC-C01 |  고객  |   상품 목록 조회   |
+| UC-C02 |  고객  |     상품 검색      |
+| UC-C03 |  고객  |     상품 주문      |
+| UC-C04 |  고객  | 장바구니 상품 등록 |
+| UC-C05 |  고객  | 장바구니 상품 삭제 |
+| UC-C06 |  회원  |   관심 상품 등록   |
+| UC-C07 |  회원  |     상품 주문      |
+| UC-C08 |  회원  |      리뷰작성      |
+
+##### [첨부 2. 전체 UC에 대한 시나리오 확인하러 가기](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase%20%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4/1%EC%B0%A8/usecase%20form.pdf)
 
 필요한 작업에 대하여 상세하게 작성하였으며 시나리오를 작성하면서 필요한 API 에 대하여 목록을 뽑아낼 수 있었다. 
 
@@ -46,7 +78,7 @@
 
 계획 및 설계가 잘 되어야 일정에 맞추어 개발을 할 수 있다는 내용을 어디선가 들었는데, 몸소 체험할 수 있었다. 
 
-#### 2-1-2.  확장성을 생각한 Entity-Relation 모델링, 개발 과정에서의 변경
+#### 2-1-2. 확장성을 생각한 Entity-Relation 모델링, 개발 과정에서의 변경
 
 UC를 작성한 뒤 Entity-Relation 모델링을 진행하였다. 첫 단계에서는 다음과 같이 Entity를 시나리오에 맞추어 구성하였다.   
 
@@ -531,6 +563,10 @@ DB optimizer에 관한 교육을 3일간 들으면서 알게된 내용으로는 
 이와 같이 Static Query문을 작성하여 자주 사용하게 될 검색 DB의 성능을 개선시키고자 하였다.
 
 이를 해결하는 과정에서 각종 오류와 개발자가 범할 수 있는 간단한 실수를 발견하였으며 이를 통해 경험적으로 체득한 내용은 table 설계 시 naming, query 진행 시 “ , ” 의 배치, 쉽게 읽을 수 있도록 작성하는 방법에 대하여 부수적으로 습득할 수 있었다.
+
+
+
+간단하게만 생각했던 SQL 처리에서 예쌍하지 못한 시간들이 많이 소요되며 기존에 세웠던 일정의 변경이 필요하게 되었다.
 
 
 

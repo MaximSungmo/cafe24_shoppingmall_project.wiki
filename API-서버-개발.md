@@ -37,10 +37,6 @@
 ![Usecase Diagram](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/2%EC%B0%A8/cafe24_shoppingmall_usecase_diagram_20190705.PNG)
 <br/>  
 
-![UC-A01, UC-A02](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/3%EC%B0%A8/admin_%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4_20190705_1(%EB%B3%B5%EC%82%AC%EB%B3%B8).png)  
-
-
-
 ### Usecase 식별자 목록
 
 | 식별자 |    행위자    |     설명      |
@@ -66,7 +62,13 @@
 | UC-C07 |  회원  |     상품 주문      |
 | UC-C08 |  회원  |      리뷰작성      |
 
-##### [첨부 2. 전체 UC에 대한 시나리오 확인하러 가기](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase%20%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4/1%EC%B0%A8/usecase%20form.pdf)
+  
+
+![UC-A01, UC-A02](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase/3%EC%B0%A8/admin_%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4_20190705_1(%EB%B3%B5%EC%82%AC%EB%B3%B8).png)    
+
+
+
+##### [첨부 1. 전체 UC에 대한 시나리오 확인하러 가기](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/Usecase%20%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4/1%EC%B0%A8/usecase%20form.pdf)
 
 필요한 작업에 대하여 상세하게 작성하였으며 시나리오를 작성하면서 필요한 API 에 대하여 목록을 뽑아낼 수 있었다. 
 
@@ -566,9 +568,45 @@ DB optimizer에 관한 교육을 3일간 들으면서 알게된 내용으로는 
 
 
 
-간단하게만 생각했던 SQL 처리에서 예쌍하지 못한 시간들이 많이 소요되며 기존에 세웠던 일정의 변경이 필요하게 되었다.
+간단하게만 생각했던 SQL 처리에서 예상하지 못한 시간들이 많이 소요되며 기존에 세웠던 일정의 변경이 필요하게 되었다.
 
 
 
+#### 2-1-4 개인정보 암호화, 패스워드 암호화는 Application 에서? DB에서?
+
+[KISA, 암호화 조치 안내서](http://www.kisa.or.kr/uploadfile/201806/201806120949471644.pdf)
+
+개인정보에 대한 암호화는 카페24에서 사용하는 방식인 AES-128 방식으로 진행할 예정이다.
+
+패스워드는 SHA-256을 패스워드 암호화 방식으로 사용하려고 하였다. 하지만 지난 교육때 SHA-256은 사용하지 않아야 한다는 이야기를 들었으므로 변경이 필요하였다. 왜 SHA-256은 사용하면 안되는 지에 대한 이유는 다음의 링크를 통해서 확인하기 바란다. 
+
+[안전한 패스워드 저장- 네이버 D2기술블로그 ](https://d2.naver.com/helloworld/318732)
+
+[카페24 스터디 - Password Security(작성자: 김영호님)](https://github.com/hanseonghye/finalFirstTeamInCafe24/wiki/Password-Security)
+
+결론적으로 SHA-256은 사용하지 않기로 하였으므로 SHA-512와 다른 암호화 함수들에 대하여 고민하게 되었다. 각각의 암호화 알고리즘이 달랐으나 후보군으로 2개의 암호화 함수를 고려하게 되었다.
+
+1. SHA-512
+2. Bcript 
+
+네이버 D2 기술 블로그에 내용을 일부 발췌하자면.... 
+
+> MD5, SHA-1, SHA-256, SHA-512 등의 해시 함수는 메시지 인증과 무결성 체크를 위한 것이다. 이것을 패스워드 인증을 위해 사용하면 앞에서 말한 인식 가능성과 빠른 처리 속도에 기인하는 취약점이 존재한다.
+
+이 외에도 현재 API Server는 Spring security를 적용할 것인데, Bcrypt 를 지원하여 준다. 따라서 Bcrypt 함수로 고려하게 되었다.
+
+[Bcrypt 사용방식](https://gompangs.tistory.com/entry/Spring-Password-Encoder)
+
+이제 남은 것은 Application에서 암호화를 진행할 것인가, DBMS에서 진행할 것인가에 대한 답변이다.
+
+내용을 찾아본 결과 API 방식과 TDE 방식, Plug-in 방식등이 있는 것에 대해서 알게 되었다. 암, 복호화의 위치에 따라 다른 방식이라고 볼 수 있는데, DB 서버에 성능 영향을 주지 않고 카페24 특성을 보았을 때 트랜잭션이 매우 많을 것이므로 업무 특성에 맞게 API방식을 적용하고자 한다. 
+
+[암호화 적용 방식 선정 - LG CNS](https://blog.lgcns.com/1996)
 
 
+
+## 결론 
+
+현재까지 부족한 것은 OAuth를 적용한 API 서버의 인증 역할, SQL Injection, XSS 공격에 대한 방어, 다량의 사용자 접속 시 부하 발생하는 원인 및 해결, Test case 작성 등이 있다.  현재 파악한 내용으로 SQL injection과 XSS 방어는 적용할 수 있겠으나 OAuth 적용, 사용자 접속 자동화를 통한 testing 환경 구축, Test case 작성에 대해서는 추가적인 학습이 필요할 것으로 보인다. 
+
+API 서버를 만들면서 개발 일정과 성능 및 보안에 대하여 고려해야할 부분이 매우 많다는 것을 알게 되었다. 단순하게 하나의 기능만 만들어가며 시간이 어느정도 걸리게 될 지, 예상되는 이슈는 무엇이고 어떻게 해결해야 좋을 지, 무슨 방식을 적용하는 것이 합리적일 지에 대해서 스스로 고민할 수 있는 시간이였다. 아직은 정말 많이 부족하지만 전체적인 개발 일정을 스스로 산정하는 방식에 대해서, 일정을 관리하고 일정 내 작업 완료가 불가능하다면 이유는 무엇인 지에 대해서는 설명할 수 있는 힘을 기른 것 같아 실제 업무에서 팀원들에게 좀 더 명확한 내용에 대해 의견 제시를 할 수 있을 것이라는 생각을 하게 되었다. 또한 단순하게 개인적인 프로젝트 진행에서는 고려하지 않을 수 있는 보안 및 외부 공격에 대한 이슈, 성능에 대한 이슈는 깊게 생각해 본 적이 없었는데, 카페 24에서는 대용량의 트래픽이 발생하므로 자연스럽게 고민할 수 있었으며 간단하게나마 성능을 개선하는 방식들을 실제로 적용하고자 노력해보았다. 또한 설계부터 구현까지 진행되며 고민하는 과정에서 발생하는 문제들을 해결하기 위한 논리적인 사고 방식들은 흥미롭게 느껴져 앞으로 하게 될 개발자의 업무들이 기대되어 설레인다. 

@@ -1,0 +1,1 @@
+[동영상 링크](https://github.com/MaximSungmo/cafe24_shoppingmall_project/blob/master/%EC%87%BC%ED%95%91%EB%AA%B0%EB%8F%99%EC%98%81%EC%83%81(%EA%B8%B0%EB%B3%B8).mp4)
